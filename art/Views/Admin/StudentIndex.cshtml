@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bauhaus Admin | Student Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="~/css/Admin/StudentIndex.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- LEFT VERTICAL NAVBAR (Dashboard, Students, Staff, Admin) -->
+        <div class="vertical-nav" id="verticalNavbar">
+            <div class="nav-brand-vertical">
+                <div class="nav-shapes">
+                    <div class="sh-c"></div>
+                    <div class="sh-s"></div>
+                    <div class="sh-t"></div>
+                </div>
+                <div class="nav-title-vertical">BAUHAUS<br>GALLERY</div>
+            </div>
+            <div class="nav-links-vertical">
+                <div class="nav-item-vertical">
+                    <a href="/Admin/AdminDashboard" class="nav-link-vertical">
+                        <span>📊</span> Dashboard
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Admin/StudentIndex" class="nav-link-vertical active">
+                        <span>👥</span> Students
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Admin/StaffIndex" class="nav-link-vertical">
+                        <span>👨‍🏫</span> Staff
+                    </a>
+                </div>
+                <div class="nav-item-vertical dropdown-vertical">
+                    <div class="nav-link-vertical dropdown-toggle-vertical" id="adminDropdownVert">
+                        <span>⚙️</span> Admin
+                    </div>
+                    <div class="dropdown-menu-vertical" id="adminDropdownMenuVert">
+                        <a href="/Admin/AdminDashboard" class="dropdown-item-vertical">Dashboard overview</a>
+                        <a href="/Admin/Logout" class="dropdown-item-vertical">Logout</a>
+                    </div>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Home/Index" class="nav-link-vertical">
+                        <span>👨‍🏫</span> Exist
+                    </a>
+                </div>
+            </div>
+            <div style="margin-top: auto; padding-top: 2rem;">
+                <div class="section-label" style="color: #aaa;"><span class="label-bar"></span> v1.0</div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT: Student List (EXACT logic preserved, beautifully styled) -->
+        <div class="main-content">
+            <!-- Header with title and Add Student link -->
+            <div class="page-header">
+                <div class="page-title">Student <span>List</span></div>
+                <a href="/Admin/StudentCreate" class="add-student-link">+ Add Student</a>
+            </div>
+
+            <!-- Search Form - preserving original structure -->
+            <form method="get" class="bauhaus-search-form">
+                <div class="search-group">
+                    <label>🔍 SEARCH STUDENTS</label>
+                    <input type="text" name="searchString" placeholder="Search by name, roll no, course" class="form-control" value="@Context.Request.Query["searchString"]" />
+                </div>
+                <div style="display: flex; gap: 0.8rem; align-items: center;">
+                    <button type="submit" class="btn-primary">Search</button>
+                    <a href="/Admin/StudentIndex" class="btn-secondary">Reset</a>
+                </div>
+            </form>
+
+            <!-- Student Table: exactly the same columns, no logic changed -->
+
+                <table class="bauhaus-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Batch</th>
+                            <th>Roll No</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td>@item.Course</td>
+                                <td>@item.Batch</td>
+                                <td>@item.RollNumber</td>
+                                <td class="action-links">
+                                    <a href="/Admin/StudentEdit/@item.Id">Edit</a>
+                                    <a href="/Admin/StudentDelete/@item.Id" onclick="return confirm('Delete this student?')">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+
+            <!-- Cancel button (exact original link) -->
+            <div>
+                <a href="/Admin/AdminDashboard" class="cancel-btn">← Cancel / Back to Dashboard</a>
+            </div>
+
+            <!-- subtle footer hint -->
+            <div style="margin-top: 2rem; border-top: 2px solid #ccc; padding-top: 1rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #555;">
+                Bauhaus management system · student directory
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <div class="menu-toggle" id="menuToggle">☰ MENU</div>
+
+    <script>
+        // Vertical dropdown toggle
+        const adminToggle = document.getElementById('adminDropdownVert');
+        const adminMenu = document.getElementById('adminDropdownMenuVert');
+        if (adminToggle && adminMenu) {
+            adminToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminMenu.classList.toggle('show');
+            });
+            document.addEventListener('click', function(e) {
+                if (!adminToggle.contains(e.target) && !adminMenu.contains(e.target)) {
+                    adminMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // Mobile side menu toggle
+        const menuToggleBtn = document.getElementById('menuToggle');
+        const verticalNav = document.getElementById('verticalNavbar');
+        if (menuToggleBtn && verticalNav) {
+            menuToggleBtn.addEventListener('click', () => {
+                verticalNav.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>

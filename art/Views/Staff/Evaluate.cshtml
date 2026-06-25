@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bauhaus Staff | Evaluate Submission</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="~/css/Staff/Evaluate.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- LEFT VERTICAL NAVBAR (Staff specific) -->
+        <div class="vertical-nav" id="verticalNavbar">
+            <div class="nav-brand-vertical">
+                <div class="nav-shapes">
+                    <div class="sh-c"></div>
+                    <div class="sh-s"></div>
+                    <div class="sh-t"></div>
+                </div>
+                <div class="nav-title-vertical">BAUHAUS<br>STAFF</div>
+            </div>
+            <div class="nav-links-vertical">
+                <div class="nav-item-vertical">
+                    <a href="/Staff/StaffDashboard" class="nav-link-vertical">
+                        <span>📊</span> Dashboard
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/StudentView" class="nav-link-vertical">
+                        <span>👥</span> Students
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/CompetitionIndex" class="nav-link-vertical">
+                        <span>🏆</span> Competitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/Submissions" class="nav-link-vertical active">
+                        <span>📝</span> Submissions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/AwardIndex" class="nav-link-vertical">
+                        <span>🏅</span> Awards
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/ExhibitionIndex" class="nav-link-vertical">
+                        <span>🖼️</span> Exhibitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/ExIndex" class="nav-link-vertical ">
+                        <span>🎨</span> Exhibition Entries
+                    </a>
+                </div>
+                <div class="nav-item-vertical dropdown-vertical">
+                    <div class="nav-link-vertical dropdown-toggle-vertical" id="adminDropdownVert">
+                        <span>⚙️</span> Staff
+                    </div>
+                    <div class="dropdown-menu-vertical" id="adminDropdownMenuVert">
+                        <a href="/Staff/StaffDashboard" class="dropdown-item-vertical">Dashboard</a>
+                        <a href="/Admin/Logout" class="dropdown-item-vertical">Logout</a>
+                    </div>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Home/Index" class="nav-link-vertical">
+                        <span>👨‍🏫</span> Exist
+                    </a>
+                </div>
+            </div>
+            <div style="margin-top: auto; padding-top: 2rem;">
+                <div class="section-label" style="color: #aaa;"><span class="label-bar"></span> staff panel</div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT: Evaluate Submission Form (EXACT logic preserved) -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="page-header">
+                <div class="page-title">Evaluate <span>Submission</span></div>
+                <div class="submission-badge">✏️ Submission ID: @Model.Id</div>
+            </div>
+
+            <!-- Submission Info Preview Card -->
+            <div class="info-card">
+                <div class="info-card-item">
+                    <span>📌 Student:</span>
+                    <span>@Model.StudentId</span>
+                </div>
+                <div class="info-card-item">
+                    <span>🏆 Competition:</span>
+                    <span>@(Model.Competition?.CompetitionName ?? "N/A")</span>
+                </div>
+                <div class="info-card-item">
+                    <span>📅 Submitted:</span>
+                    <span>@Model.SubmissionDate.ToString("dd-MM-yyyy")</span>
+                </div>
+                <div class="info-card-item">
+                    <span>🖼️ Quote:</span>
+                    <span>“@(Model.Quote?.Length > 50 ? Model.Quote.Substring(0, 50) + "..." : Model.Quote ?? "—")”</span>
+                </div>
+            </div>
+
+            <!-- Bauhaus Form - preserving ALL original fields and structure -->
+            <form method="post" class="bauhaus-form">
+                <!-- Hidden ID (exactly as original) -->
+                <input type="hidden" name="Id" value="@Model.Id" />
+
+                <!-- Grade Dropdown -->
+                <div class="form-group">
+                    <label>🎯 Grade</label>
+                    <select name="Grade" class="form-control">
+                        <option value="" selected disabled>— Select Grade —</option>
+                        <option>Best</option>
+                        <option>Better</option>
+                        <option>Good</option>
+                        <option>Moderate</option>
+                        <option>Normal</option>
+                    </select>
+                </div>
+
+                <!-- Positive Points -->
+                <div class="form-group">
+                    <label>✓ Positive Points</label>
+                    <textarea name="PositivePoints" class="form-control" placeholder="What did the student do well? Strengths, creativity, technique..."></textarea>
+                </div>
+
+                <!-- Negative Points -->
+                <div class="form-group">
+                    <label>✗ Negative Points</label>
+                    <textarea name="NegativePoints" class="form-control" placeholder="Areas that need attention or didn't meet expectations..."></textarea>
+                </div>
+
+                <!-- Improvement Areas -->
+                <div class="form-group">
+                    <label>⟳ Improvement Areas</label>
+                    <textarea name="ImprovementAreas" class="form-control" placeholder="Specific suggestions for future improvement..."></textarea>
+                </div>
+
+                <!-- Buttons: Save Evaluation and Cancel (exact original links) -->
+                <div class="button-group">
+                    <button type="submit" class="btn-success">💾 Save Evaluation</button>
+                    <a href="/Staff/Submissions" class="btn-secondary">✖ Cancel</a>
+                </div>
+            </form>
+
+            <!-- Footer -->
+            <footer>
+                <div class="footer-content">
+                    <p>© 2025 BAUHAUS GALLERY — STAFF PORTAL · SUBMISSION EVALUATION</p>
+                    <div class="footer-shapes">
+                        <div class="fs-c"></div>
+                        <div class="fs-s"></div>
+                        <div class="fs-t"></div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <div class="menu-toggle" id="menuToggle">☰ MENU</div>
+
+    <script>
+        // Vertical dropdown toggle
+        const adminToggle = document.getElementById('adminDropdownVert');
+        const adminMenu = document.getElementById('adminDropdownMenuVert');
+        if (adminToggle && adminMenu) {
+            adminToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminMenu.classList.toggle('show');
+            });
+            document.addEventListener('click', function(e) {
+                if (!adminToggle.contains(e.target) && !adminMenu.contains(e.target)) {
+                    adminMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // Mobile side menu toggle
+        const menuToggleBtn = document.getElementById('menuToggle');
+        const verticalNav = document.getElementById('verticalNavbar');
+        if (menuToggleBtn && verticalNav) {
+            menuToggleBtn.addEventListener('click', () => {
+                verticalNav.classList.toggle('open');
+            });
+        }
+
+        // Preserve existing grade value if any (set selected option)
+        document.addEventListener('DOMContentLoaded', function() {
+            const gradeSelect = document.querySelector('select[name="Grade"]');
+            const existingGrade = '@Model.Grade';
+            if (existingGrade && gradeSelect) {
+                for (let i = 0; i < gradeSelect.options.length; i++) {
+                    if (gradeSelect.options[i].value === existingGrade) {
+                        gradeSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

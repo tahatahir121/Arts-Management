@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet" />
+ <link href="~/css/Home/Exhibitionss.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-shapes"><div class="sh-c"></div><div class="sh-s"></div><div class="sh-t"></div></div>
+            <span class="nav-title">Art Management</span>
+        </div>
+        <div class="nav-links">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Competitiones">Competitions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Exhibitionss">About Us</a>
+                </li>
+            </ul>
+
+            <!-- LOGIN / USER MENU with proper Bootstrap dropdown structure -->
+            <ul class="navbar-nav">
+                @if (Context.Session.GetString("UserName") == null)
+                {
+                    <li class="nav-item">
+                        <a class="btn btn-success" href="/Admin/AdminLogin">Login</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            @Context.Session.GetString("UserName")
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if (Context.Session.GetString("Role") == "Admin")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Admin/AdminDashboard">Dashboard</a>
+                                </li>
+                            }
+                            @if (Context.Session.GetString("Role") == "Staff")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Staff/StaffDashboard">Dashboard</a>
+                                </li>
+                            }
+                            @if (Context.Session.GetString("Role") == "Student")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Student/StudentDashboard">Dashboard</a>
+                                </li>
+                            }
+                            <li>
+                                <a class="dropdown-item" href="/Admin/Logout">Logout</a>
+                            </li>
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-tag"><div class="hero-tag-dot"></div>Who We Are</div>
+            <h1 class="hero-h1">
+                Built For<br>
+                <span class="red">Art.</span><br>
+                Driven By<br>
+                <span class="blue">Purpose.</span>
+            </h1>
+            <p class="hero-sub">The Art Management System is a dedicated platform empowering students, educators, and institutions to celebrate, manage, and grow creative talent through structured competitions and exhibitions.</p>
+            <div class="hero-divider"></div>
+            <p class="hero-quote">"Art is not what you see, but what you make others see."</p>
+        </div>
+        <div class="hero-right">
+            <div class="hg-dot-grid"></div>
+            <div class="hero-geo">
+                <div class="hg-outer-sq"></div>
+                <div class="hg-inner-sq"></div>
+                <div class="hg-circle"><div class="hg-circle-inner"></div></div>
+                <div class="hg-blue-sq"></div>
+                <div class="hg-tri"></div>
+            </div>
+            <div class="hero-founded">
+                <div class="hf-num">2020</div>
+                <div class="hf-label">Year Founded</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION + VALUES -->
+    <section class="mission">
+        <div class="mission-left">
+            <div class="mission-label"><div class="mission-label-bar"></div>Our Mission</div>
+            <h2 class="mission-title">Empowering<br><span>Creative</span><br>Futures</h2>
+            <p class="mission-text">We believe every student has a unique creative voice. Our mission is to provide the infrastructure, visibility, and recognition that helps that voice be heard — from first sketch to prize-winning masterpiece.</p>
+            <p class="mission-text">By connecting students with competitions, exhibitions, and awards, we build a culture where art is celebrated as seriously as any other discipline.</p>
+        </div>
+        <div class="mission-right">
+            <div class="value-row">
+                <div class="value-icon red">&#9632;</div>
+                <div>
+                    <div class="value-title">Creative Excellence</div>
+                    <div class="value-desc">We hold every submission to the highest standard, fostering a culture of quality and artistic ambition across all disciplines.</div>
+                </div>
+            </div>
+            <div class="value-row">
+                <div class="value-icon blue">&#9679;</div>
+                <div>
+                    <div class="value-title">Inclusive Access</div>
+                    <div class="value-desc">Every enrolled student deserves a platform. We design our system to be accessible, fair, and welcoming to all skill levels.</div>
+                </div>
+            </div>
+            <div class="value-row">
+                <div class="value-icon yellow">&#9650;</div>
+                <div>
+                    <div class="value-title">Transparent Recognition</div>
+                    <div class="value-desc">Awards and awardees are publicly celebrated. Recognition is earned openly and documented permanently in our system.</div>
+                </div>
+            </div>
+            <div class="value-row">
+                <div class="value-icon black">&#9632;</div>
+                <div>
+                    <div class="value-title">Institutional Partnership</div>
+                    <div class="value-desc">We work closely with educators and administrators to align creative programs with academic goals and institutional vision.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAND -->
+    <div class="stats-band">
+        <div class="stat-cell">
+            <div class="stat-shape c"></div>
+            <div class="stat-num">@(ViewBag.TotalStudents ?? "500")+ </div>
+            <div class="stat-label">Students Registered</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-shape s"></div>
+            <div class="stat-num">@(ViewBag.TotalCompetitions ?? "40")+</div>
+            <div class="stat-label">Competitions Held</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-shape t"></div>
+            <div class="stat-num">@(ViewBag.TotalExhibitions ?? "25")+</div>
+            <div class="stat-label">Exhibitions Hosted</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-shape c"></div>
+            <div class="stat-num">@(ViewBag.TotalAwards ?? "120")+</div>
+            <div class="stat-label">Awards Given</div>
+        </div>
+    </div>
+
+    <!-- WHAT WE DO -->
+    <section class="whatwedo">
+        <div class="wwd-header">
+            <div class="section-label"><div class="label-bar blue"></div>Our Platform</div>
+            <h2 class="wwd-title">What We<br>Offer</h2>
+        </div>
+        <div class="wwd-grid">
+            <div class="wwd-card">
+                <div class="wwd-corner-sq red"></div>
+                <div class="wwd-num red">01</div>
+                <div class="wwd-title-sm">Competition Management</div>
+                <div class="wwd-desc">Run structured art competitions with defined timelines, submission management, jury review, and automated award distribution. Track every entry from submission to result.</div>
+            </div>
+            <div class="wwd-card">
+                <div class="wwd-corner-sq blue"></div>
+                <div class="wwd-num blue">02</div>
+                <div class="wwd-title-sm">Exhibition Curation</div>
+                <div class="wwd-desc">Create and manage curated exhibitions that showcase student artworks to a wider audience. Set venues, dates, and featured pieces — all from one dashboard.</div>
+            </div>
+            <div class="wwd-card">
+                <div class="wwd-corner-sq yellow"></div>
+                <div class="wwd-num yellow">03</div>
+                <div class="wwd-title-sm">Student Portfolios</div>
+                <div class="wwd-desc">Every student builds a living portfolio through their submissions and awards. A permanent record of their creative journey within the institution.</div>
+            </div>
+            <div class="wwd-card">
+                <div class="wwd-corner-sq red"></div>
+                <div class="wwd-num red">04</div>
+                <div class="wwd-title-sm">Award & Recognition</div>
+                <div class="wwd-desc">Design custom awards, assign them to winners, and publish results publicly. Our Hall of Fame keeps awardee history visible and celebrated forever.</div>
+            </div>
+            <div class="wwd-card">
+                <div class="wwd-corner-sq blue"></div>
+                <div class="wwd-num blue">05</div>
+                <div class="wwd-title-sm">Staff & Admin Tools</div>
+                <div class="wwd-desc">Role-based dashboards for Admins, Staff, and Students. Each role sees exactly what they need — no clutter, full control, audit-ready records.</div>
+            </div>
+            <div class="wwd-card">
+                <div class="wwd-corner-sq yellow"></div>
+                <div class="wwd-num yellow">06</div>
+                <div class="wwd-title-sm">Public Transparency</div>
+                <div class="wwd-desc">Competition listings, exhibition schedules, and awardee histories are all publicly visible — building trust and community around the creative program.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team-section">
+        <div class="section-header">
+            <div>
+                <div class="section-label"><div class="label-bar"></div>The People</div>
+                <h2 class="section-title">Our Team</h2>
+            </div>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar red">A</div>
+                <div class="team-name">Admin Director</div>
+                <div class="team-role">System Administrator</div>
+                <div class="team-bio">Oversees all platform operations, user management, and institutional reporting. The backbone of the entire system.</div>
+                <div class="team-corner red"></div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar blue">C</div>
+                <div class="team-name">Curatorial Staff</div>
+                <div class="team-role">Exhibition Manager</div>
+                <div class="team-bio">Manages exhibition scheduling, artwork selection, and venue coordination. Brings the gallery to life semester after semester.</div>
+                <div class="team-corner blue"></div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar yellow">J</div>
+                <div class="team-name">Jury Panel</div>
+                <div class="team-role">Competition Judges</div>
+                <div class="team-bio">A rotating panel of faculty and guest artists who evaluate competition entries with fairness, expertise, and artistic vision.</div>
+                <div class="team-corner yellow"></div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar black">S</div>
+                <div class="team-name">Student Body</div>
+                <div class="team-role">The Heart of It All</div>
+                <div class="team-bio">Every student artist who submits, competes, and exhibits is what makes this platform meaningful. You are the system.</div>
+                <div class="team-corner red"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY TIMELINE -->
+    <section class="history-section">
+        <div class="history-top">
+            <div>
+                <div class="section-label" style="color:rgba(255,255,255,.5);"><div class="label-bar" style="background:var(--yellow);"></div>Our Journey</div>
+                <h2 class="history-title">How We<br>Got Here</h2>
+            </div>
+            <p class="history-sub">From a simple idea to a fully featured art management platform — built step by step.</p>
+        </div>
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-year">2020</div>
+                <div class="tl-event">Platform Founded</div>
+                <div class="tl-desc">The Art Management System launched as an internal tool to manage the first institutional art competition.</div>
+                <div class="tl-num">01</div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">2021</div>
+                <div class="tl-event">Exhibitions Added</div>
+                <div class="tl-desc">Exhibition management capabilities launched, allowing staff to curate and showcase student artwork digitally and physically.</div>
+                <div class="tl-num">02</div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">2022</div>
+                <div class="tl-event">Awards System</div>
+                <div class="tl-desc">The awards and recognition module went live, with a public Hall of Fame page celebrating past competition winners.</div>
+                <div class="tl-num">03</div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">2024</div>
+                <div class="tl-event">Full Platform</div>
+                <div class="tl-desc">Role-based dashboards for Admin, Staff, and Students completed — making the system a full-featured institutional art platform.</div>
+                <div class="tl-num">04</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <div class="contact-band">
+        <div class="cb-left">
+            <div class="cb-label"><div class="cb-bar"></div>Get In Touch</div>
+            <h2 class="cb-title">We'd Love<br>To Hear<br>From You</h2>
+            <p class="cb-sub">Whether you're a student with questions, a faculty member with a proposal, or an institution looking to adopt the system — reach out.</p>
+            <a href="mailto:support@artsystem.com" class="btn-black">Send Us A Message →</a>
+        </div>
+        <div class="cb-right">
+            <div class="contact-item">
+                <div class="ci-icon red">&#9993;</div>
+                <div>
+                    <div class="ci-label">Email</div>
+                    <div class="ci-value">support@artsystem.com</div>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="ci-icon blue">&#9742;</div>
+                <div>
+                    <div class="ci-label">Phone</div>
+                    <div class="ci-value">0300-0000000</div>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="ci-icon yellow">&#9632;</div>
+                <div>
+                    <div class="ci-label">Support</div>
+                    <div class="ci-value">Contact Administration</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA BOTTOM -->
+    <div class="cta-bottom">
+        <div class="cta-left">
+            <h2 class="cta-title">Ready To<br><span>Create?</span></h2>
+            <p class="cta-sub-text">Join hundreds of student artists already competing, exhibiting, and earning recognition on the platform.</p>
+        </div>
+        <div class="cta-right-btns">
+            <a href="/Home/Competitiones" class="btn-red">Browse Competitions</a>
+            <a href="/Home/Exhibitionss" class="btn-outline-white">View Exhibitions</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand">
+                    <div class="nav-shapes"><div class="sh-c"></div><div class="sh-s"></div><div class="sh-t"></div></div>
+                    <span class="footer-brand-title">Art Management System</span>
+                </div>
+                <p class="footer-about">A platform for managing art competitions, exhibitions, awards, and student creative portfolios.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Navigate</h5>
+                <a href="/Home/Index">Home</a>
+                <a href="/Home/Competitiones">Competitions</a>
+                <a href="/Home/Exhibitionss">About Us</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="/Admin/AdminLogin">Admin Login</a>
+                <a href="/Admin/Logout">Logout</a>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <p>support@artsystem.com</p>
+                <p>0300-0000000</p>
+                <p style="margin-top:1rem;">For support contact<br>administration.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© Art Management System. All rights reserved.</p>
+            <div class="nav-shapes"><div class="sh-c"></div><div class="sh-s"></div><div class="sh-t"></div></div>
+        </div>
+    </footer>
+
+</body>
+</html>

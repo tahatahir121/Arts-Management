@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bauhaus Admin | Login</title>
+    <!-- Google Fonts: Outfit (clean geometric sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+ <link href="~/css/Admin/AdminLogin.css" rel="stylesheet" />
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-shapes">
+                <div class="sh-c"></div>
+                <div class="sh-s"></div>
+                <div class="sh-t"></div>
+            </div>
+            <span class="nav-title">BAUHAUS GALLERY</span>
+        </div>
+        <div class="nav-links">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="/Home/Index">HOME</a></li>
+                <li class="nav-item"><a class="nav-link" href="/Home/Competitiones">COMPETITIONS</a></li>
+                <li class="nav-item"><a class="nav-link" href="/Home/Exhibitionss">ABOUT US</a></li>
+                
+
+            </ul>
+        </div>
+    </nav>
+
+    <!-- LOGIN SECTION: reusing hero-left geometry, but specialized login panel -->
+    <div class="hero" style="min-height: auto; border-bottom: 4px solid var(--black);">
+        <div class="hero-left" style="border-right: 4px solid var(--black); justify-content: center;">
+            <div class="hero-tag">
+                <div class="label-bar"></div> ADMIN ACCESS
+            </div>
+            <div class="login-card">
+                <h2 style="font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 1.5rem; border-left: 6px solid var(--red); padding-left: 1rem;">Login</h2>
+                <form method="post">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label>Username</label>
+                        <input type="text" name="Username" class="form-control" placeholder="e.g., curator" />
+                    </div>
+
+                    <div style="margin-bottom: 1.8rem;">
+                        <label>Password</label>
+                        <input type="password" name="Password" class="form-control" placeholder="••••••" />
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; text-align: center;">Login →</button>
+                </form>
+            </div>
+            <!-- message block: Bauhaus styled alert -->
+            @if (!string.IsNullOrEmpty(ViewBag.Message as string))
+            {
+                <div class="alert-message" style="margin-top: 1.8rem;">
+                    ⚡ @ViewBag.Message
+                </div>
+            }
+            else
+            {
+                <div style="margin-top: 1.5rem;">
+                    <div class="section-label" style="margin-bottom: 0.5rem;"><span class="label-bar"></span> secure zone</div>
+                    <p style="font-size: 0.8rem; font-weight: 500;">Enter valid credentials to manage competitions & awardees.</p>
+                </div>
+            }
+        </div>
+        <!-- right abstract side (geometric tribute) -->
+        <div class="hero-right">
+            <div class="geo-compose">
+                <div class="geo-big-circle"></div>
+                <div class="geo-yellow-sq"></div>
+                <div class="geo-red-circle"></div>
+                <div class="geo-white-sq"></div>
+                <div class="geo-triangle"></div>
+                <div class="geo-dot-grid"></div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">23/24</div>
+                <div class="hero-stat-label">Active season</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- stats band (some bauhaus statistics visual) -->
+    <div class="stats-band">
+        <div class="stat-cell"><div class="stat-num">24+</div><div class="stat-label">Exhibitions</div><div class="stat-shape circle"></div></div>
+        <div class="stat-cell"><div class="stat-num">148</div><div class="stat-label">Submissions</div><div class="stat-shape square"></div></div>
+        <div class="stat-cell"><div class="stat-num">12</div><div class="stat-label">Ongoing Juries</div><div class="stat-shape tri"></div></div>
+        <div class="stat-cell"><div class="stat-num">'24</div><div class="stat-label">Bauhaus Prize</div><div class="stat-shape circle"></div></div>
+    </div>
+
+    <!-- mini competitions preview (keeps original vibe) -->
+    <div class="competitions-section">
+        <div class="comp-header"><div class="comp-title">Upcoming<br>competitions</div><a href="#" class="btn-secondary" style="padding: .6rem 1.5rem;">View All →</a></div>
+        <div class="comp-grid">
+            <div class="comp-card"><div class="comp-status">Open call</div><div class="comp-name">Typography<br>Poster 2025</div><div class="comp-dates"><div class="comp-date-item">deadline <span>MAY 15</span></div></div></div>
+            <div class="comp-card"><div class="comp-status ongoing">Last weeks</div><div class="comp-name">Spatial<br>Installation</div><div class="comp-dates"><div class="comp-date-item">closes <span>APR 28</span></div></div></div>
+            <div class="comp-card"><div class="comp-status">Early bird</div><div class="comp-name">Bauhaus<br>Digital Art</div><div class="comp-dates"><div class="comp-date-item">submission <span>JUN 01</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- footer section from original design -->
+    <footer>
+        <div class="footer-top">
+            <div><div class="footer-brand"><div class="nav-shapes"><div class="sh-c"></div><div class="sh-s"></div><div class="sh-t"></div></div><span class="footer-brand-title">BAUHAUS GALLERY</span></div><div class="footer-about">Radical modernism · geometric rigor · celebrating avant-garde legacy since 2025.</div></div>
+            <div class="footer-col"><h5>Explore</h5><a href="#">Exhibitions</a><a href="#">Archive</a><a href="#">Competitions</a></div>
+            <div class="footer-col"><h5>Support</h5><a href="#">Membership</a><a href="#">Donate</a><a href="#">Shop</a></div>
+            <div class="footer-col"><h5>Connect</h5><p>info@bauhaus.gallery</p><p>+49 30 123456</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2025 BAUHAUS GALLERY — FORM FOLLOWS FUNCTION</p><div class="footer-shapes"><div class="fs-c"></div><div class="fs-s"></div><div class="fs-t"></div></div></div>
+    </footer>
+
+    <!-- very simple dropdown toggle for consistency -->
+    <script>
+        (function() {
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            if(dropdownToggle) {
+                dropdownToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const menu = this.nextElementSibling;
+                    if(menu && menu.classList.contains('dropdown-menu')) {
+                        menu.classList.toggle('show');
+                    }
+                });
+                document.addEventListener('click', function(e) {
+                    if(!dropdownToggle.contains(e.target)) {
+                        const menu = dropdownToggle.nextElementSibling;
+                        if(menu && menu.classList.contains('dropdown-menu')) {
+                            menu.classList.remove('show');
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

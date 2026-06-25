@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="~/css/Home/Competition.css" rel="stylesheet" />
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-shapes"><div class="sh-c"></div><div class="sh-s"></div><div class="sh-t"></div></div>
+            <span class="nav-title">Art Management</span>
+        </div>
+        <div class="nav-links">
+<ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Competitiones">Competitions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Exhibitionss">About Us</a>
+                </li>
+            </ul>
+
+            <!-- LOGIN / USER MENU with proper Bootstrap dropdown structure -->
+            <ul class="navbar-nav">
+                @if (Context.Session.GetString("UserName") == null)
+                {
+                    <li class="nav-item">
+                        <a class="btn btn-success" href="/Admin/AdminLogin">Login</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            @Context.Session.GetString("UserName")
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if (Context.Session.GetString("Role") == "Admin")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Admin/AdminDashboard">Dashboard</a>
+                                </li>
+                            }
+                            @if (Context.Session.GetString("Role") == "Staff")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Staff/StaffDashboard">Dashboard</a>
+                                </li>
+                            }
+                            @if (Context.Session.GetString("Role") == "Student")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Student/StudentDashboard">Dashboard</a>
+                                </li>
+                            }
+                            <li>
+                                <a class="dropdown-item" href="/Admin/Logout">Logout</a>
+                            </li>
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="ph-left">
+            <div class="ph-tag">&#9632; Art Competitions</div>
+            <h1 class="ph-h1">Compete.<br><em>Create.</em><br>Conquer.</h1>
+            <p class="ph-sub">Browse all open and upcoming art competitions. Submit your best work and earn recognition for your creative talent.</p>
+        </div>
+        <div class="ph-right">
+            <div class="ph-dot"></div>
+            <div class="ph-right-geo">
+                <div class="pg1"></div>
+                <div class="pg2"></div>
+                <div class="pg3"></div>
+                <div class="pg4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATUS COUNTS -->
+    <div class="status-band">
+        <div class="sc">
+            <div class="sc-icon upcoming">U</div>
+            <div>
+                <div class="sc-num">@(ViewBag.UpcomingCount ?? 0)</div>
+                <div class="sc-label">Upcoming Competitions</div>
+            </div>
+        </div>
+        <div class="sc">
+            <div class="sc-icon ongoing">&#9679;</div>
+            <div>
+                <div class="sc-num">@(ViewBag.OngoingCount ?? 0)</div>
+                <div class="sc-label">Ongoing Now</div>
+            </div>
+        </div>
+        <div class="sc">
+            <div class="sc-icon past">&#10003;</div>
+            <div>
+                <div class="sc-num">@(ViewBag.PastCount ?? 0)</div>
+                <div class="sc-label">Past Competitions</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <span class="filter-label">Filter:</span>
+        <button class="filter-btn active" onclick="filterComps('all',this)">All</button>
+        <button class="filter-btn" onclick="filterComps('upcoming',this)">Upcoming</button>
+        <button class="filter-btn" onclick="filterComps('ongoing',this)">Ongoing</button>
+        <button class="filter-btn" onclick="filterComps('past',this)">Past</button>
+    </div>
+
+    <!-- UPCOMING COMPETITIONS -->
+    <section class="comps-section" id="section-upcoming">
+        <div class="section-header">
+            <div>
+                <div class="section-label"><div class="label-bar blue"></div>Open Soon</div>
+                <h2 class="section-title">Upcoming<br>Competitions</h2>
+            </div>
+        </div>
+
+        @foreach (var item in ViewBag.Competitions)
+        {
+            <div class="comp-featured" data-status="upcoming">
+                <div class="cf-body">
+                    <div class="cf-status-row">
+                        <span class="cf-badge upcoming">Upcoming</span>
+                        
+                    </div>
+                    <div class="cf-name">@item.CompetitionName</div>
+                    <div class="cf-desc">@(item.Conditions ?? "Open competition for all enrolled students. Submit your artwork before the deadline.")</div>
+                    <div class="cf-dates">
+                        <div class="cf-date-item">Start Date<span>@item.StartDate.ToString("dd MMM yyyy")</span></div>
+                        <div class="cf-date-item">End Date<span>@item.EndDate.ToString("dd MMM yyyy")</span></div>
+                    </div>
+
+                </div>
+                <div class="cf-side">
+                    <div class="cf-corner blue"></div>
+
+                    <div class="cf-side-divider"></div>
+                    <div class="cf-side-stat">
+                        <div class="cf-side-num">@((item.EndDate - DateTime.Now).Days > 0 ? (item.EndDate - DateTime.Now).Days : 0)</div>
+                        <div class="cf-side-label">Days Left</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </section>
+
+    <!-- ONGOING COMPETITIONS -->
+    <section class="comps-section" style="background:#fff;border-top:4px solid var(--black);padding-top:4rem;" id="section-ongoing">
+        <div class="section-header">
+            <div>
+                <div class="section-label"><div class="label-bar"></div>Live Now</div>
+                <h2 class="section-title">Ongoing<br>Competitions</h2>
+            </div>
+        </div>
+
+        @foreach (var item in ViewBag.Competitions)
+        {
+            <div class="comp-featured" data-status="ongoing">
+                <div class="cf-body">
+                    <div class="cf-status-row">
+                        <span class="cf-badge ongoing">&#9679; Live</span>
+                        
+                    </div>
+                    <div class="cf-name">@item.CompetitionName</div>
+                    <div class="cf-desc">@(item.Conditions ?? "This competition is currently accepting submissions. Enter now before time runs out!")</div>
+                    <div class="cf-dates">
+                        <div class="cf-date-item">Started<span>@item.StartDate.ToString("dd MMM yyyy")</span></div>
+                        <div class="cf-date-item">Closes<span>@item.EndDate.ToString("dd MMM yyyy")</span></div>
+                    </div>
+
+                </div>
+                <div class="cf-side">
+                    <div class="cf-corner red"></div>
+
+                    <div class="cf-side-divider"></div>
+                    <div class="cf-side-stat">
+                        <div class="cf-side-num">@((item.EndDate - DateTime.Now).Days > 0 ? (item.EndDate - DateTime.Now).Days : 0)</div>
+                        <div class="cf-side-label">Days Left</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </section>
+
+    <!-- PAST COMPETITIONS -->
+    <section class="past-section" id="section-past">
+        <div class="past-title">Past Competitions &amp; Awardees</div>
+        <div class="past-grid">
+            @foreach (var item in ViewBag.Competitions)
+            {
+                <div class="past-card" data-status="past">
+                    <span class="past-badge">Closed</span>
+                    <div class="past-name">@item.CompetitionName</div>
+                    <div class="past-dates">@item.StartDate.ToString("dd MMM") — @item.EndDate.ToString("dd MMM yyyy")</div>
+                    <div class="past-awards">
+                        @* @foreach (var award in item.Awardees)
+                        {
+                            <div class="past-award-row">
+                                <div class="past-award-dot gold"></div>
+                                <span class="past-award-text">@award.AwardName — @award.Student.Name</span>
+                            </div>
+                        } *@
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <div class="cta-band">
+        <div class="cta-left">
+            <h2 class="cta-title">Ready To<br>Showcase?</h2>
+            <p class="cta-sub">Log in to submit your artwork or check your submission status across all active competitions.</p>
+        </div>
+        <div class="cta-right">
+            <a href="/Admin/AdminLogin" class="btn-black">Login to Submit</a>
+            <a href="/Home/Exhibitionss" class="btn-outline-black">Browse About Us</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand">
+                    <div class="nav-shapes"><div class="sh-c"></div><div class="sh-s"></div><div class="sh-t"></div></div>
+                    <span class="footer-brand-title">Art Management System</span>
+                </div>
+                <p class="footer-about">A platform for managing art competitions, exhibitions, awards, and student creative portfolios.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Navigate</h5>
+                <a href="/Home/Index">Home</a>
+                <a href="/Home/Competitiones">Competitions</a>
+                <a href="/Home/Exhibitionss">About Uss</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="/Admin/AdminLogin">Login</a>
+                <a href="/Admin/Logout">Logout</a>
+                
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <p>support@artsystem.com</p>
+                <p>0300-0000000</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© Art Management System. All rights reserved.</p>
+            <div class="nav-shapes"><div class="sh-c"></div><div class="sh-s"></div><div class="sh-t"></div></div>
+        </div>
+    </footer>
+
+    <script>
+        function filterComps(status, btn) {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const sections = {
+            upcoming: document.getElementById('section-upcoming'),
+            ongoing: document.getElementById('section-ongoing'),
+            past: document.getElementById('section-past')
+          };
+          if (status === 'all') {
+            Object.values(sections).forEach(s => s && (s.style.display = ''));
+          } else {
+            Object.entries(sections).forEach(([key, s]) => {
+              if (s) s.style.display = key === status ? '' : 'none';
+            });
+          }
+        }
+    </script>
+</body>
+</html>

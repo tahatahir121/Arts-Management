@@ -1,0 +1,294 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link href="/css/Home/index.css" rel="stylesheet" />
+</head>
+<body>
+    
+    <!-- NAV -->
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-shapes">
+                <div class="sh-c"></div>
+                <div class="sh-s"></div>
+                <div class="sh-t"></div>
+            </div>
+            <span class="nav-title">Art Management</span>
+        </div>
+
+        <div class="nav-links">
+            <!-- Regular nav links -->
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Competitiones">Competitions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/Exhibitionss">About Us</a>
+                </li>
+            </ul>
+
+            <!-- LOGIN / USER MENU with proper Bootstrap dropdown structure -->
+            <ul class="navbar-nav">
+                @if (Context.Session.GetString("UserName") == null)
+                {
+                    <li class="nav-item">
+                        <a class="btn btn-success" href="/Admin/AdminLogin">Login</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            @Context.Session.GetString("UserName")
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if (Context.Session.GetString("Role") == "Admin")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Admin/AdminDashboard">Dashboard</a>
+                                </li>
+                            }
+                            @if (Context.Session.GetString("Role") == "Staff")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Staff/StaffDashboard">Dashboard</a>
+                                </li>
+                            }
+                            @if (Context.Session.GetString("Role") == "Student")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Student/StudentDashboard">Dashboard</a>
+                                </li>
+                            }
+                            @if (Context.Session.GetString("Role") == "Manager")
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="/Manager/ManagerDashboard">Dashboard</a>
+                                </li>
+                            }
+                            <li>
+                                <a class="dropdown-item" href="/Admin/Logout">Logout</a>
+                            </li>
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-tag">
+                <div class="sh-c" style="width:12px;height:12px;"></div>
+                Art Management System
+            </div>
+            <h1 class="hero-h1">
+                Where<br>
+                <span class="red">Art</span><br>
+                <span class="blue">Meets</span><br>
+                Structure
+            </h1>
+            <p class="hero-sub">
+                Manage competitions, exhibitions, awards, and student artworks — all in one place. Built for creativity, run by precision.
+            </p>
+            <div class="hero-actions">
+                <a href="/Home/Competitiones" class="btn-primary">View Competitions</a>
+                <a href="/Home/Exhibitionss" class="btn-secondary">About Us</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="geo-dot-grid"></div>
+            <div class="geo-compose">
+                <div class="geo-big-circle"></div>
+                <div class="geo-yellow-sq"></div>
+                <div class="geo-red-circle"></div>
+                <div class="geo-white-sq"></div>
+                <div class="geo-triangle"></div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">@ViewBag.TotalSubmissions</div>
+                <div class="hero-stat-label">Total Submissions</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAND -->
+    <div class="stats-band">
+        <div class="stat-cell">
+            <div class="stat-shape circle"></div>
+            <div class="stat-num">@ViewBag.TotalSubmissions</div>
+            <div class="stat-label">Total Submissions</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-shape square"></div>
+            <div class="stat-num"> @ViewBag.TotalCompetitions</div>
+            <div class="stat-label">Upcoming</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-shape tri"></div>
+            <div class="stat-num">@ViewBag.Totalexhibitions</div>
+            <div class="stat-label">Ongoing</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-shape circle"></div>
+            <div class="stat-num">@(ViewBag.Awardees?.Count ?? 0)</div>
+            <div class="stat-label">Awardees</div>
+        </div>
+    </div>
+
+    <!-- UPCOMING COMPETITIONS -->
+    <section class="competitions-section">
+        <div class="comp-header">
+            <div>
+                <div class="section-label"><div class="label-bar"></div>Upcoming</div>
+                <h2 class="comp-title">Open<br>Exhibitions</h2>
+            </div>
+            <a href="/Home/Exhibitionss" class="btn-primary">All Exhibitions →</a>
+        </div>
+        <div class="comp-grid">
+            @foreach (var item in ViewBag.Exhibitions)
+            {
+                <div class="comp-card">
+                    <div class="comp-status">Upcoming Exhibitions</div>
+                    <div class="comp-name">@item.ExhibitionName</div>
+                    <div class="comp-name">@item.Location</div>
+                    <div class="comp-dates">
+                        <div class="comp-date-item">Start<span>@item.ExhibitionDate.ToString("dd MMM yyyy")</span></div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- ONGOING COMPETITIONS -->
+    <section class="ongoing-section">
+        <div class="section-label" style="color:rgba(255,255,255,.7);"><div class="label-bar" style="background:#fff;"></div>Live Now</div>
+        <h2 class="ongoing-title">Ongoing<br>Competitions</h2>
+        <div class="ongoing-list">
+            @foreach (var item in ViewBag.Competitions)
+            {
+                <div class="ongoing-row">
+                    <div class="ongoing-row-name">@item.CompetitionName</div>
+                    <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+                        <div class="ongoing-row-end">Ends<span>@item.EndDate.ToString("dd MMM yyyy")</span></div>
+                        <span class="ongoing-badge">Live</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- TOTAL SUBMISSIONS FEATURE -->
+    <section class="submissions-section">
+        <div class="sub-left">
+            <div class="sub-big-num">@ViewBag.TotalSubmissions</div>
+            <div class="sub-label">Artworks Submitted</div>
+        </div>
+        <div class="sub-right">
+            <p>From student sketches to competition masterpieces — every submission represents a creative voice. Track progress, celebrate talent, and manage it all from one dashboard.</p>
+            <div class="progress-bar-wrap">
+                <div class="pb-label"><span>Competitions Filled</span><span>78%</span></div>
+                <div class="pb-track"><div class="pb-fill" style="width:78%;background:#D02020;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="pb-label"><span>Exhibitions Active</span><span>55%</span></div>
+                <div class="pb-track"><div class="pb-fill" style="width:55%;background:#1040C0;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="pb-label"><span>Awards Distributed</span><span>92%</span></div>
+                <div class="pb-track"><div class="pb-fill" style="width:92%;background:#F0C020;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREVIOUS AWARDEES -->
+    <section class="awardees-section">
+        <div class="award-header">
+            <div class="section-label"><div class="label-bar"></div>Hall of Fame</div>
+            <h2 class="award-title">Previous<br>Competition<br>Awardees</h2>
+        </div>
+        <div class="award-grid">
+            @foreach (var item in ViewBag.Awardees)
+            {
+                <div class="award-card">
+                    <div class="award-icon">★</div>
+                    <div class="award-student">@item.Student.Name</div>
+                    <div class="award-comp">@item.Competition.CompetitionName</div>
+                    <div class="award-name-tag">@item.AwardName</div>
+                    <div class="award-date">@item.AwardDate.ToString("dd MMM yyyy")</div>
+                    <div class="award-corner"></div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- EXHIBITIONS CTA -->
+    <section class="exhibitions-section">
+        <div class="exh-left">
+            <div class="exh-tag">Explore</div>
+            <h2 class="exh-title">Browse Our<br>Exhibitions</h2>
+            <p class="exh-sub">Discover curated student exhibitions — from intimate showcases to large-scale gallery events. Every artwork tells a story.</p>
+        </div>
+        <div class="exh-right">
+            <a href="/Home/Exhibitionss" class="btn-yellow">View Exhibitions</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand">
+                    <div class="nav-shapes">
+                        <div class="sh-c"></div>
+                        <div class="sh-s"></div>
+                        <div class="sh-t"></div>
+                    </div>
+                    <span class="footer-brand-title">Art Management System</span>
+                </div>
+                <p class="footer-about">A comprehensive platform for managing art competitions, exhibitions, awards, and student creative portfolios. Empowering institutions to celebrate and cultivate artistic talent.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Navigate</h5>
+                <a href="/Home/Index">Home</a>
+                <a href="/Home/Competitiones">Competitions</a>
+                <a href="/Home/Exhibitionss">About Us</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="/Admin/AdminLogin">Admin Login</a>
+                <a href="/Admin/Logout">Logout</a>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <p>support@artsystem.com</p>
+                <p>0300-0000000</p>
+                <p style="margin-top:1rem;">For support contact<br>administration.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© Art Management System. All rights reserved.</p>
+            <div class="footer-shapes">
+                <div class="fs-c"></div>
+                <div class="fs-s"></div>
+                <div class="fs-t"></div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
+

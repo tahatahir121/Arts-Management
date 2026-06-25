@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bauhaus Staff | Issue Award</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="~/css/Staff/AwardCreate.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- LEFT VERTICAL NAVBAR (Staff specific) -->
+        <div class="vertical-nav" id="verticalNavbar">
+            <div class="nav-brand-vertical">
+                <div class="nav-shapes">
+                    <div class="sh-c"></div>
+                    <div class="sh-s"></div>
+                    <div class="sh-t"></div>
+                </div>
+                <div class="nav-title-vertical">BAUHAUS<br>STAFF</div>
+            </div>
+            <div class="nav-links-vertical">
+                <div class="nav-item-vertical">
+                    <a href="/Staff/StaffDashboard" class="nav-link-vertical">
+                        <span>📊</span> Dashboard
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/StudentView" class="nav-link-vertical">
+                        <span>👥</span> Students
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/CompetitionIndex" class="nav-link-vertical">
+                        <span>🏆</span> Competitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/Submissions" class="nav-link-vertical">
+                        <span>📝</span> Submissions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/AwardIndex" class="nav-link-vertical active">
+                        <span>🏅</span> Awards
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/ExhibitionIndex" class="nav-link-vertical">
+                        <span>🖼️</span> Exhibitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/ExIndex" class="nav-link-vertical ">
+                        <span>🎨</span> Exhibition Entries
+                    </a>
+                </div>
+                <div class="nav-item-vertical dropdown-vertical">
+                    <div class="nav-link-vertical dropdown-toggle-vertical" id="adminDropdownVert">
+                        <span>⚙️</span> Staff
+                    </div>
+                    <div class="dropdown-menu-vertical" id="adminDropdownMenuVert">
+                        <a href="/Staff/StaffDashboard" class="dropdown-item-vertical">Dashboard</a>
+                        <a href="/Admin/Logout" class="dropdown-item-vertical">Logout</a>
+                    </div>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Home/Index" class="nav-link-vertical">
+                        <span>👨‍🏫</span> Exist
+                    </a>
+                </div>
+            </div>
+            <div style="margin-top: auto; padding-top: 2rem;">
+                <div class="section-label" style="color: #aaa;"><span class="label-bar"></span> staff panel</div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT: Issue Award Form (EXACT logic preserved) -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="page-header">
+                <div class="page-title">Issue <span>Award</span></div>
+                <div class="award-badge-header">🏅 New Recognition</div>
+            </div>
+
+            <!-- Bauhaus Form - preserving ALL original fields and structure -->
+            <form method="post" class="bauhaus-form">
+                <!-- STUDENT Dropdown -->
+                <div class="form-group">
+                    <label>👤 Student</label>
+                    <select name="StudentId" class="form-control">
+                        <option value="" selected disabled>— Select Student —</option>
+                        @if (ViewBag.Students != null)
+                        {
+                            foreach (var s in ViewBag.Students)
+                            {
+                                <option value="@s.Id">@s.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <!-- COMPETITION Dropdown -->
+                <div class="form-group">
+                    <label>🏆 Competition</label>
+                    <select name="CompetitionId" class="form-control">
+                        <option value="" selected disabled>— Select Competition —</option>
+                        @if (ViewBag.Competitions != null)
+                        {
+                            foreach (var c in ViewBag.Competitions)
+                            {
+                                <option value="@c.Id">@c.CompetitionName</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <!-- AWARD NAME -->
+                <div class="form-group">
+                    <label>🏅 Award Name</label>
+                    <input type="text" name="AwardName" class="form-control" placeholder="e.g., Best Innovation, Gold Medal, Excellence Award..." />
+                </div>
+
+                <!-- AWARD DATE -->
+                <div class="form-group">
+                    <label>📅 Award Date</label>
+                    <input type="date" name="AwardDate" class="form-control" />
+                </div>
+
+                <!-- REMARKS -->
+                <div class="form-group">
+                    <label>📝 Remarks</label>
+                    <textarea name="Remarks" class="form-control" placeholder="Optional comments or citation..."></textarea>
+                </div>
+
+                <!-- Buttons: Save Award and Cancel (exact original links) -->
+                <div class="button-group">
+                    <button type="submit" class="btn-success">💾 Save Award</button>
+                    <a href="/Staff/AwardIndex" class="btn-secondary">✖ Cancel</a>
+                </div>
+            </form>
+
+            <!-- Footer -->
+            <footer>
+                <div class="footer-content">
+                    <p>© 2025 BAUHAUS GALLERY — STAFF PORTAL · AWARD ISSUANCE</p>
+                    <div class="footer-shapes">
+                        <div class="fs-c"></div>
+                        <div class="fs-s"></div>
+                        <div class="fs-t"></div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <div class="menu-toggle" id="menuToggle">☰ MENU</div>
+
+    <script>
+        // Vertical dropdown toggle
+        const adminToggle = document.getElementById('adminDropdownVert');
+        const adminMenu = document.getElementById('adminDropdownMenuVert');
+        if (adminToggle && adminMenu) {
+            adminToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminMenu.classList.toggle('show');
+            });
+            document.addEventListener('click', function(e) {
+                if (!adminToggle.contains(e.target) && !adminMenu.contains(e.target)) {
+                    adminMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // Mobile side menu toggle
+        const menuToggleBtn = document.getElementById('menuToggle');
+        const verticalNav = document.getElementById('verticalNavbar');
+        if (menuToggleBtn && verticalNav) {
+            menuToggleBtn.addEventListener('click', () => {
+                verticalNav.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>

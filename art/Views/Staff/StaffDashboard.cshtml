@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bauhaus | Staff Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="~/css/Staff/StaffDashboard.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- LEFT VERTICAL NAVBAR (Staff specific) -->
+        <div class="vertical-nav" id="verticalNavbar">
+            <div class="nav-brand-vertical">
+                <div class="nav-shapes">
+                    <div class="sh-c"></div>
+                    <div class="sh-s"></div>
+                    <div class="sh-t"></div>
+                </div>
+                <div class="nav-title-vertical">BAUHAUS<br>STAFF</div>
+            </div>
+            <div class="nav-links-vertical">
+                <div class="nav-item-vertical">
+                    <a href="/Staff/StaffDashboard" class="nav-link-vertical active">
+                        <span>📊</span> Dashboard
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/StudentView" class="nav-link-vertical">
+                        <span>👥</span> Students
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/CompetitionIndex" class="nav-link-vertical">
+                        <span>🏆</span> Competitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/Submissions" class="nav-link-vertical">
+                        <span>📝</span> Submissions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/AwardIndex" class="nav-link-vertical">
+                        <span>🏅</span> Awards
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/ExhibitionIndex" class="nav-link-vertical">
+                        <span>🖼️</span> Exhibitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/ExIndex" class="nav-link-vertical ">
+                        <span>🎨</span> Exhibition Entries
+                    </a>
+                </div>
+                <div class="nav-item-vertical dropdown-vertical">
+                    <div class="nav-link-vertical dropdown-toggle-vertical" id="adminDropdownVert">
+                        <span>⚙️</span> Staff
+                    </div>
+                    <div class="dropdown-menu-vertical" id="adminDropdownMenuVert">
+                        <a href="/Staff/StaffDashboard" class="dropdown-item-vertical">Dashboard</a>
+                        <a href="/Admin/Logout" class="dropdown-item-vertical">Logout</a>
+                    </div>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Home/Index" class="nav-link-vertical">
+                        <span>👨‍🏫</span> Exist
+                    </a>
+                </div>
+            </div>
+            <div style="margin-top: auto; padding-top: 2rem;">
+                <div class="section-label" style="color: #aaa;"><span class="label-bar"></span> staff panel</div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT: Staff Dashboard -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="page-header">
+                <div class="page-title">Staff <span>Dashboard</span></div>
+                <div class="staff-badge">👨‍🏫 Faculty Access</div>
+            </div>
+
+            <!-- Stat Cards: Students, Competitions, Submissions -->
+            <div class="dashboard-grid">
+                <div class="dash-card">
+                    <h3>Students</h3>
+                    <div class="dash-number">@ViewBag.Students</div>
+                    <div style="margin-top: 0.8rem;"><span class="section-label" style="font-size: 0.65rem;">enrolled learners</span></div>
+                </div>
+                <div class="dash-card">
+                    <h3>Competitions</h3>
+                    <div class="dash-number">@ViewBag.Competitions</div>
+                    <div style="margin-top: 0.8rem;"><span class="section-label" style="font-size: 0.65rem;">active & upcoming</span></div>
+                </div>
+                <div class="dash-card">
+                    <h3>Submissions</h3>
+                    <div class="dash-number">@ViewBag.Submissions</div>
+                    <div style="margin-top: 0.8rem;"><span class="section-label" style="font-size: 0.65rem;">pending review</span></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons (exact original links preserved) -->
+            <div class="actions-grid">
+                <a href="/Staff/StudentView" class="btn-action">👥 View Student</a>
+                <a href="/Staff/CompetitionIndex" class="btn-action">🏆 Create Competition</a>
+                <a href="/Staff/Submissions" class="btn-action">📝 Remark Competition</a>
+                <a href="/Staff/AwardIndex" class="btn-action">🏅 Create Award</a>
+                <a href="/Staff/ExhibitionIndex" class="btn-action">🖼️ Create Exhibition</a>
+                <a href="/Staff/ExIndex" class="btn-action">🎨 Apply Painting</a>
+            </div>
+
+            <!-- Cancel / Logout button -->
+            <div>
+                <a href="/Admin/AdminLogin" class="cancel-btn">← Cancel / Logout</a>
+            </div>
+
+            <!-- Stats Band - additional metrics -->
+            <div class="stats-band" style="margin-top: 2rem;">
+                <div class="stat-cell">
+                    <div class="stat-num">@(ViewBag.Students ?? 24)</div>
+                    <div class="stat-label">Active Students</div>
+                    <div class="stat-shape circle"></div>
+                </div>
+                <div class="stat-cell">
+                    <div class="stat-num">@(ViewBag.Competitions ?? 8)</div>
+                    <div class="stat-label">Live Juries</div>
+                    <div class="stat-shape square"></div>
+                </div>
+                <div class="stat-cell">
+                    <div class="stat-num">@(ViewBag.Submissions ?? 42)</div>
+                    <div class="stat-label">Total Entries</div>
+                    <div class="stat-shape tri"></div>
+                </div>
+                <div class="stat-cell">
+                    <div class="stat-num">12</div>
+                    <div class="stat-label">Awards Given</div>
+                    <div class="stat-shape circle"></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <div class="footer-content">
+                    <p>© 2025 BAUHAUS GALLERY — STAFF PORTAL</p>
+                    <div class="footer-shapes">
+                        <div class="fs-c"></div>
+                        <div class="fs-s"></div>
+                        <div class="fs-t"></div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <div class="menu-toggle" id="menuToggle">☰ MENU</div>
+
+    <script>
+        // Vertical dropdown toggle
+        const adminToggle = document.getElementById('adminDropdownVert');
+        const adminMenu = document.getElementById('adminDropdownMenuVert');
+        if (adminToggle && adminMenu) {
+            adminToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminMenu.classList.toggle('show');
+            });
+            document.addEventListener('click', function(e) {
+                if (!adminToggle.contains(e.target) && !adminMenu.contains(e.target)) {
+                    adminMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // Mobile side menu toggle
+        const menuToggleBtn = document.getElementById('menuToggle');
+        const verticalNav = document.getElementById('verticalNavbar');
+        if (menuToggleBtn && verticalNav) {
+            menuToggleBtn.addEventListener('click', () => {
+                verticalNav.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>

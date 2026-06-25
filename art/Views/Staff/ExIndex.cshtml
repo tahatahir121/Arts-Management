@@ -1,0 +1,229 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bauhaus Staff | Exhibition Entries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="~/css/Staff/ExIndex.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- LEFT VERTICAL NAVBAR (Staff specific) -->
+        <div class="vertical-nav" id="verticalNavbar">
+            <div class="nav-brand-vertical">
+                <div class="nav-shapes">
+                    <div class="sh-c"></div>
+                    <div class="sh-s"></div>
+                    <div class="sh-t"></div>
+                </div>
+                <div class="nav-title-vertical">BAUHAUS<br>STAFF</div>
+            </div>
+            <div class="nav-links-vertical">
+                <div class="nav-item-vertical">
+                    <a href="/Staff/StaffDashboard" class="nav-link-vertical">
+                        <span>📊</span> Dashboard
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/StudentView" class="nav-link-vertical">
+                        <span>👥</span> Students
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/CompetitionIndex" class="nav-link-vertical">
+                        <span>🏆</span> Competitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/Submissions" class="nav-link-vertical">
+                        <span>📝</span> Submissions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/AwardIndex" class="nav-link-vertical">
+                        <span>🏅</span> Awards
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/ExhibitionIndex" class="nav-link-vertical">
+                        <span>🖼️</span> Exhibitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Staff/ExIndex" class="nav-link-vertical active">
+                        <span>🎨</span> Exhibition Entries
+                    </a>
+                </div>
+                <div class="nav-item-vertical dropdown-vertical">
+                    <div class="nav-link-vertical dropdown-toggle-vertical" id="adminDropdownVert">
+                        <span>⚙️</span> Staff
+                    </div>
+                    <div class="dropdown-menu-vertical" id="adminDropdownMenuVert">
+                        <a href="/Staff/StaffDashboard" class="dropdown-item-vertical">Dashboard</a>
+                        <a href="/Admin/Logout" class="dropdown-item-vertical">Logout</a>
+                    </div>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Home/Index" class="nav-link-vertical">
+                        <span>👨‍🏫</span> Exist
+                    </a>
+                </div>
+            </div>
+            <div style="margin-top: auto; padding-top: 2rem;">
+                <div class="section-label" style="color: #aaa;"><span class="label-bar"></span> staff panel</div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT: Exhibition Sent List -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="page-header">
+                <div class="page-title">Exhibition <span>Sent List</span></div>
+                <div class="entry-count">🎨 Total Entries: @(Model?.Count ?? 0)</div>
+            </div>
+
+            <!-- Add Entry Button (exact original link) -->
+            <div>
+                <a href="/Staff/ExCreate" class="btn-primary">+ Add Entry</a>
+            </div>
+
+            <!-- Exhibitions Table -->
+
+                <div style="overflow-x: auto;">
+                    <table class="bauhaus-table">
+                        <thead>
+                            <tr>
+                                <th >Painting</th>
+                                <th >Exhibition</th>
+                                <th >Quoted Price</th>
+                                <th >Status</th>
+                                <th >Sold Price</th>
+                                <th >Customer</th>
+                                <th >Payment</th>
+                                <th >Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <!-- Painting Image -->
+                                    <td style="text-align: center;">
+                                        <img src="@item.Submission?.ImagePath"
+                                             class="painting-image"
+                                             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2270%22 height=%2270%22 viewBox=%220 0 70 70%22%3E%3Crect width=%2270%22 height=%2270%22 fill=%22%23ccc%22/%3E%3Ctext x=%2235%22 y=%2238%22 text-anchor=%22middle%22 fill=%22%23666%22 font-size=%2210%22%3ENo Image%3C/text%3E%3C/svg%3E'" />
+                                    </td>
+
+                                    <!-- Exhibition Name -->
+                                    <td>
+                                        <span style="font-weight: 700;">@item.Exhibition?.ExhibitionName</span>
+                                    </td>
+
+                                    <!-- Quoted Price -->
+                                    <td>
+                                        <span style="font-weight: 900;">$@item.StudentQuotedPrice?.ToString("N0")</span>
+                                    </td>
+
+                                    <!-- Status -->
+                                    <td>
+                                        @{
+                                            string statusClass = "status-pending";
+                                            if (item.Status == "Sold") statusClass = "status-sold";
+                                            else if (item.Status == "Available") statusClass = "status-available";
+                                        }
+                                        <span class="status-badge @statusClass">@item.Status</span>
+                                    </td>
+
+                                    <!-- Sold Price -->
+                                    <td>
+                                     
+                                            <span style="font-weight: 900; color: var(--blue);">$@item.SoldPrice?.ToString("N0")</span>
+
+                                    </td>
+
+                                    <!-- Customer Info -->
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.CustomerName))
+                                        {
+                                            <div style="font-weight: 700;">@item.CustomerName</div>
+                                            <div style="font-size: 0.7rem; color: #555;">📞 @item.CustomerPhone</div>
+                                        }
+                                        else
+                                        {
+                                            <span style="color: #999;">—</span>
+                                        }
+                                    </td>
+
+                                    <!-- Payment Status -->
+                                    <td>
+                                        @{
+                                            string paymentClass = "payment-pending";
+                                            if (item.PaymentStatus == "Paid") paymentClass = "payment-paid";
+                                        }
+                                        <span class="payment-badge @paymentClass">@item.PaymentStatus</span>
+                                    </td>
+
+                                    <!-- Actions -->
+                                    <td class="action-links">
+                                        <a href="/Staff/ExEdit/@item.Id" class="btn-warning">Edit</a>
+                                        <a href="/Staff/ExDelete/@item.Id" class="btn-danger" onclick="return confirm('Delete this exhibition entry?')">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            
+ 
+
+            <!-- Cancel button (exact original link) -->
+            <div>
+                <a href="/Staff/StaffDashboard" class="cancel-btn">← Cancel / Back to Dashboard</a>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <div class="footer-content">
+                    <p>© 2025 BAUHAUS GALLERY — STAFF PORTAL · EXHIBITION SALES TRACKING</p>
+                    <div class="footer-shapes">
+                        <div class="fs-c"></div>
+                        <div class="fs-s"></div>
+                        <div class="fs-t"></div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <div class="menu-toggle" id="menuToggle">☰ MENU</div>
+
+    <script>
+        // Vertical dropdown toggle
+        const adminToggle = document.getElementById('adminDropdownVert');
+        const adminMenu = document.getElementById('adminDropdownMenuVert');
+        if (adminToggle && adminMenu) {
+            adminToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminMenu.classList.toggle('show');
+            });
+            document.addEventListener('click', function(e) {
+                if (!adminToggle.contains(e.target) && !adminMenu.contains(e.target)) {
+                    adminMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // Mobile side menu toggle
+        const menuToggleBtn = document.getElementById('menuToggle');
+        const verticalNav = document.getElementById('verticalNavbar');
+        if (menuToggleBtn && verticalNav) {
+            menuToggleBtn.addEventListener('click', () => {
+                verticalNav.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>

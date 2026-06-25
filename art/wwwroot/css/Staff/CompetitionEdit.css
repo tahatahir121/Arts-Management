@@ -1,0 +1,428 @@
+﻿/* ===== BAUHAUS CORE STYLES (preserved fully) ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #F0F0F0;
+    color: #121212;
+    overflow-x: hidden;
+}
+
+:root {
+    --red: #D02020;
+    --blue: #1040C0;
+    --yellow: #F0C020;
+    --black: #121212;
+    --white: #fff;
+    --bg: #F0F0F0;
+}
+
+/* ===== LEFT VERTICAL NAVBAR (fixed on left side) ===== */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.vertical-nav {
+    width: 280px;
+    background: #121212;
+    border-right: 4px solid #D02020;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 200;
+    overflow-y: auto;
+    padding: 2rem 1.5rem;
+}
+
+.nav-brand-vertical {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(255,255,255,0.15);
+}
+
+.nav-shapes {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.sh-c {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #D02020;
+}
+
+.sh-s {
+    width: 18px;
+    height: 18px;
+    background: #F0C020;
+}
+
+.sh-t {
+    width: 0;
+    height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 18px solid #1040C0;
+}
+
+.nav-title-vertical {
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.nav-links-vertical {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item-vertical {
+    list-style: none;
+}
+
+.nav-link-vertical {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0.9rem 1rem;
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    border-radius: 0 4px 4px 0;
+}
+
+    .nav-link-vertical:hover {
+        color: #F0C020;
+        background: rgba(240, 192, 32, 0.08);
+        border-left-color: #F0C020;
+    }
+
+    .nav-link-vertical.active {
+        color: #F0C020;
+        background: rgba(240, 192, 32, 0.12);
+        border-left-color: #D02020;
+    }
+
+.dropdown-vertical {
+    position: relative;
+}
+
+.dropdown-toggle-vertical {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+    .dropdown-toggle-vertical::after {
+        content: "▼";
+        font-size: 0.65rem;
+        margin-left: auto;
+        transition: transform 0.2s;
+    }
+
+.dropdown-menu-vertical {
+    margin-left: 1.2rem;
+    margin-top: 0.5rem;
+    padding-left: 0.8rem;
+    border-left: 2px solid rgba(240, 192, 32, 0.4);
+    display: none;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+    .dropdown-menu-vertical.show {
+        display: flex;
+    }
+
+.dropdown-item-vertical {
+    padding: 0.6rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #aaa;
+    text-decoration: none;
+    transition: 0.15s;
+}
+
+    .dropdown-item-vertical:hover {
+        color: #F0C020;
+        background: none;
+    }
+
+.section-label {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+}
+
+.label-bar {
+    width: 24px;
+    height: 4px;
+    background: var(--red);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 2rem 2.5rem;
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 2rem;
+    border-bottom: 4px solid var(--black);
+    padding-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+    .page-title span {
+        color: var(--red);
+    }
+
+.edit-info {
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    padding: 0.5rem 1rem;
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Bauhaus Form Container */
+.bauhaus-form {
+    background: white;
+    border: 4px solid var(--black);
+    padding: 2rem;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+    .form-group label {
+        display: block;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        margin-bottom: 0.5rem;
+        color: var(--blue);
+    }
+
+.form-control {
+    border: 3px solid var(--black);
+    background: white;
+    padding: 0.8rem 1rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    width: 100%;
+    transition: 0.1s;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--red);
+        box-shadow: 3px 3px 0 var(--black);
+    }
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: 3px solid var(--black);
+    padding: 0.8rem 2rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--black);
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.15s;
+    margin-right: 1rem;
+}
+
+    .btn-primary:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--black);
+    }
+
+.btn-secondary {
+    background: var(--blue);
+    color: #fff;
+    border: 3px solid var(--black);
+    padding: 0.8rem 2rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--black);
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.15s;
+}
+
+    .btn-secondary:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--black);
+    }
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid #eee;
+}
+
+/* Footer */
+footer {
+    background: var(--black);
+    color: #fff;
+    border-top: 4px solid var(--black);
+    padding: 1.5rem 0 1rem;
+    margin-top: 2rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+}
+
+.footer-shapes {
+    display: flex;
+    gap: 8px;
+}
+
+.fs-c {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+.fs-s {
+    width: 14px;
+    height: 14px;
+    background: var(--yellow);
+}
+
+.fs-t {
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 14px solid var(--blue);
+}
+
+/* responsive */
+@media (max-width: 900px) {
+    .vertical-nav {
+        width: 240px;
+    }
+
+    .main-content {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .vertical-nav {
+        transform: translateX(-100%);
+        position: fixed;
+        transition: 0.2s;
+        z-index: 300;
+    }
+
+        .vertical-nav.open {
+            transform: translateX(0);
+        }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: fixed;
+        bottom: 1rem;
+        left: 1rem;
+        z-index: 350;
+        background: var(--black);
+        color: white;
+        padding: 0.5rem 1rem;
+        border: 2px solid var(--yellow);
+        cursor: pointer;
+        font-weight: bold;
+    }
+}
+
+.menu-toggle {
+    display: none;
+}

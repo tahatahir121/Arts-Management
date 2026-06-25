@@ -1,0 +1,174 @@
+﻿@model art.Models.Submission
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bauhaus Student | Upload Artwork</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="~/css/Student/Upload.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- LEFT VERTICAL NAVBAR (Student specific) -->
+        <div class="vertical-nav" id="verticalNavbar">
+            <div class="nav-brand-vertical">
+                <div class="nav-shapes">
+                    <div class="sh-c"></div>
+                    <div class="sh-s"></div>
+                    <div class="sh-t"></div>
+                </div>
+                <div class="nav-title-vertical">BAUHAUS<br>STUDENT</div>
+            </div>
+            <div class="nav-links-vertical">
+                <div class="nav-item-vertical">
+                    <a href="/Student/StudentDashboard" class="nav-link-vertical">
+                        <span>📊</span> Dashboard
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Student/MySubmissions?studentId=1" class="nav-link-vertical active">
+                        <span>📝</span> My Submissions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Student/CompetitionIndex" class="nav-link-vertical">
+                        <span>🏆</span> Competition List
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Student/AwardIndex1" class="nav-link-vertical">
+                        <span>🏅</span> Awards
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Student/ExhibitionIndex" class="nav-link-vertical">
+                        <span>🖼️</span> Exhibitions
+                    </a>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Student/ExIndex" class="nav-link-vertical">
+                        <span>🎨</span> Painting List
+                    </a>
+                </div>
+                <div class="nav-item-vertical dropdown-vertical">
+                    <div class="nav-link-vertical dropdown-toggle-vertical" id="adminDropdownVert">
+                        <span>⚙️</span> Student
+                    </div>
+                    <div class="dropdown-menu-vertical" id="adminDropdownMenuVert">
+                        <a href="/Student/StudentDashboard" class="dropdown-item-vertical">Dashboard</a>
+                        <a href="/Admin/Logout" class="dropdown-item-vertical">Logout</a>
+                    </div>
+                </div>
+                <div class="nav-item-vertical">
+                    <a href="/Home/Index" class="nav-link-vertical">
+                        <span>👨‍🏫</span> Exist
+                    </a>
+                </div>
+            </div>
+            <div style="margin-top: auto; padding-top: 2rem;">
+                <div class="section-label" style="color: #aaa;"><span class="label-bar"></span> student portal</div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT: Upload Artwork Form (EXACT logic preserved) -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="page-header">
+                <div class="page-title">Upload <span>Artwork</span></div>
+                <div class="upload-badge">🎨 New Submission</div>
+            </div>
+
+            <!-- Info Note -->
+            <div class="info-note">
+                <strong>📌 Submission Guidelines:</strong> Upload your artwork in JPEG format. Include a meaningful description and optionally share your inspiration story or poem.
+            </div>
+
+            <!-- Bauhaus Form - preserving ALL original fields and structure -->
+            <form method="post" enctype="multipart/form-data" class="bauhaus-form">
+                <!-- Competition Dropdown -->
+                <div class="form-group">
+                    <label>🏆 Select Competition</label>
+                    <select name="CompetitionId" class="form-control">
+                        <option value="" selected disabled>— Choose a competition —</option>
+                        @if (ViewBag.Competitions != null)
+                        {
+                            foreach (var c in ViewBag.Competitions)
+                            {
+                                <option value="@c.Id">@c.CompetitionName</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <!-- File Upload -->
+                <div class="form-group">
+                    <label>🖼️ Upload Painting (JPEG)</label>
+                    <input type="file" name="ImageFile" class="form-control" accept="image/jpeg, image/jpg, image/png" />
+                    <div style="font-size: 0.7rem; color: #777; margin-top: 0.3rem;">Accepted formats: JPG, JPEG, PNG (Max 5MB)</div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label>📝 Description</label>
+                    <textarea name="Description" class="form-control" placeholder="Describe your artwork, techniques used, and the message behind it..."></textarea>
+                </div>
+
+                <!-- Quote / Poem / Story -->
+                <div class="form-group">
+                    <label>✍️ Quote / Poem / Story</label>
+                    <textarea name="Quote" class="form-control" placeholder="Share your inspiration, a meaningful quote, or the story behind your creation..."></textarea>
+                </div>
+
+                <!-- Buttons: Submit and Cancel (exact original links) -->
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">✨ Submit Artwork</button>
+                    <a href="/Student/MySubmissions" class="btn-secondary">✖ Cancel</a>
+                </div>
+            </form>
+
+            <!-- Footer -->
+            <footer>
+                <div class="footer-content">
+                    <p>© 2025 BAUHAUS GALLERY — STUDENT PORTAL · ARTWORK SUBMISSION</p>
+                    <div class="footer-shapes">
+                        <div class="fs-c"></div>
+                        <div class="fs-s"></div>
+                        <div class="fs-t"></div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <div class="menu-toggle" id="menuToggle">☰ MENU</div>
+
+    <script>
+        // Vertical dropdown toggle
+        const adminToggle = document.getElementById('adminDropdownVert');
+        const adminMenu = document.getElementById('adminDropdownMenuVert');
+        if (adminToggle && adminMenu) {
+            adminToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminMenu.classList.toggle('show');
+            });
+            document.addEventListener('click', function(e) {
+                if (!adminToggle.contains(e.target) && !adminMenu.contains(e.target)) {
+                    adminMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // Mobile side menu toggle
+        const menuToggleBtn = document.getElementById('menuToggle');
+        const verticalNav = document.getElementById('verticalNavbar');
+        if (menuToggleBtn && verticalNav) {
+            menuToggleBtn.addEventListener('click', () => {
+                verticalNav.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>
